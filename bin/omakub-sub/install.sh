@@ -1,28 +1,32 @@
 #!/bin/bash
 
 CHOICES=(
+  "1password         Manage your passwords securely across devices"
+  "ASDControl        Set brightness on Apple Studio and XDR displays"
+  "Audacity          Record and edit audio"
+  "Basecamp          Project management app for teams"
+  "Brave             Chrome-based browser with built-in ad blocking"
+  "Dev Database      Install development database in Docker"
   "Dev Editor        Install alternative programming editors"
   "Dev Language      Install programming language environment"
-  "Dev Database      Install development database in Docker"
-  "1password         Manage your passwords securely across devices"
-  "Audacity          Record and edit audio"
-  "ASDControl        Set brightness on Apple Studio and XDR displays"
-  "Brave             Chrome-based browser with built-in ad blocking"
-  "Dropbox           Sync files across computers with ease"
   "Discord           Communication platform for voice, video, and text messaging"
-  "Gimp              Image manipulation tool ala Photoshop"
+  "Dropbox           Sync files across computers with ease"
   "Geekbench         CPU benchmaking tool"
+  "Gimp              Image manipulation tool ala Photoshop"
+  "HEY               Email + calendar from 37signals"
   "Mainline Kernels  Install newer Linux kernels than Ubuntu defaults"
   "Minecraft         Everyone's favorite blocky building game"
   "OBS Studio        Record screencasts with inputs from both display + webcam"
+  "Obsidian          Note taking app for building a knowledge base"
   "Ollama            Run LLMs, like Meta's Llama3, locally"
   "Retroarch         Play retro games"
   "Spotify           Stream music from the world's most popular service"
   "Steam             Play games from Valve's store"
   "Tailscale         Mesh VPN based on WireGuard and with Magic DNS"
+  "Typora            Markdown editor for docs and notes"
   "VirtualBox        Virtual machines to run Windows/Linux"
-  "Zoom              Attend and host video chat meetings"
   "Web Apps          Install web apps with their own icon and shell"
+  "Zoom              Attend and host video chat meetings"
   "> All             Re-run any of the default installers"
   "<< Back           "
 )
@@ -33,11 +37,11 @@ if [[ "$CHOICE" == "<< Back"* ]] || [[ -z "$CHOICE" ]]; then
   # Don't install anything
   echo ""
 elif [[ "$CHOICE" == "> All"* ]]; then
-  INSTALLER_FILE=$(gum file $OMAKUB_PATH/install)
+  INSTALLER_FILE=$(gum file "$OMAKUB_PATH"/install)
 
   [[ -n "$INSTALLER_FILE" ]] &&
     gum confirm "Run installer?" &&
-    source $INSTALLER_FILE &&
+    source "$INSTALLER_FILE" &&
     gum spin --spinner globe --title "Install completed!" -- sleep 3
 else
   INSTALLER=$(echo "$CHOICE" | awk -F ' {2,}' '{print $1}' | tr '[:upper:]' '[:lower:]' | sed 's/ /-/g')
@@ -53,8 +57,8 @@ else
   *) INSTALLER_FILE="$OMAKUB_PATH/install/desktop/optional/app-$INSTALLER.sh" ;;
   esac
 
-  source $INSTALLER_FILE && gum spin --spinner globe --title "Install completed!" -- sleep 3
+  source "$INSTALLER_FILE" && gum spin --spinner globe --title "Install completed!" -- sleep 3
 fi
 
 clear
-source $OMAKUB_PATH/bin/omakub
+source "$OMAKUB_PATH"/bin/omakub

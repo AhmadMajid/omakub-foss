@@ -2,24 +2,24 @@
 
 # Favorite apps for dock
 apps=(
-	"google-chrome.desktop"
+	"1password.desktop"
+	"Activity.desktop"
 	"Alacritty.desktop"
-	"Neovim.desktop"
 	"code.desktop"
-	"WhatsApp.desktop"
+	"Docker.desktop"
+	"google-chrome.desktop"
+	"localsend_app.desktop"
+	"md.obsidian.Obsidian.desktop"
+	"Neovim.desktop"
+	"Omakub.desktop"
+	"org.gnome.Nautilus.desktop"
+	"org.gnome.Settings.desktop"
+	"pinta_pinta.desktop"
 	"signal-desktop.desktop"
-	"Zoom.desktop"
 	"spotify.desktop"
 	"steam.desktop"
-	"pinta_pinta.desktop"
-	"md.obsidian.Obsidian.desktop"
-	"Activity.desktop"
-	"Docker.desktop"
-	"Omakub.desktop"
-	"1password.desktop"
-	"org.gnome.Settings.desktop"
-	"org.gnome.Nautilus.desktop"
-	"localsend_app.desktop"
+	"WhatsApp.desktop"
+	"Zoom.desktop"
 )
 
 # Array to hold installed favorite apps

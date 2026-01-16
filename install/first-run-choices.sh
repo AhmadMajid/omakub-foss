@@ -2,9 +2,13 @@
 
 # Only ask for default desktop app choices when running Gnome
 if [[ "$XDG_CURRENT_DESKTOP" == *"GNOME"* ]]; then
-  OPTIONAL_APPS=("1password" "Spotify" "Zoom" "Dropbox")
-  DEFAULT_OPTIONAL_APPS='1password,Spotify,Zoom'
-  export OMAKUB_FIRST_RUN_OPTIONAL_APPS=$(gum choose "${OPTIONAL_APPS[@]}" --no-limit --selected $DEFAULT_OPTIONAL_APPS --height 7 --header "Select optional apps" | tr ' ' '-')
+  OPTIONAL_APPS=("1password" "Basecamp" "Dropbox" "HEY" "Obsidian" "Spotify" "Typora" "Zoom")
+  DEFAULT_OPTIONAL_APPS=''
+  SELECT_ARGS=()
+  if [[ -n "$DEFAULT_OPTIONAL_APPS" ]]; then
+    SELECT_ARGS=(--selected "$DEFAULT_OPTIONAL_APPS")
+  fi
+  export OMAKUB_FIRST_RUN_OPTIONAL_APPS=$(gum choose "${OPTIONAL_APPS[@]}" --no-limit "${SELECT_ARGS[@]}" --height 10 --header "Select optional apps" | tr ' ' '-')
 fi
 
 AVAILABLE_LANGUAGES=("Ruby on Rails" "Node.js" "Go" "PHP" "Python" "Elixir" "Rust" "Java")

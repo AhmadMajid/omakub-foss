@@ -41,7 +41,6 @@ source $OMAKUB_PATH/install/desktop/set-gnome-settings.sh
 source $OMAKUB_PATH/install/desktop/a-flatpak.sh
 source $OMAKUB_PATH/install/desktop/app-gnome-sushi.sh
 source $OMAKUB_PATH/install/desktop/app-localsend.sh
-source $OMAKUB_PATH/install/desktop/app-obsidian.sh
 source $OMAKUB_PATH/install/terminal/app-fastfetch.sh
 source $OMAKUB_PATH/install/terminal/apps-terminal.sh
 

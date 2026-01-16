@@ -1,3 +1,14 @@
 #!/bin/bash
 
-for script in ~/.local/share/omakub/applications/*.sh; do source $script; done
+REQUIRED_APPS=(
+  "About"
+  "Activity"
+  "Docker"
+  "Neovim"
+  "Omakub"
+  "WhatsApp"
+)
+
+for app in "${REQUIRED_APPS[@]}"; do
+  source "$OMAKUB_PATH/applications/${app}.sh"
+done
